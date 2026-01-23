@@ -7,7 +7,7 @@
         <form action="{{ route('products.store') }}" method="POST">
             @csrf
 
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+            <div class="grid-2">
                 <div class="form-group">
                     <label for="name">ชื่อสินค้า <span style="color: red;">*</span></label>
                     <input type="text" name="name" id="name" value="{{ old('name') }}" required>
@@ -19,7 +19,8 @@
                         <option value="">เลือกหมวดหมู่</option>
                         @foreach($categories as $category)
                             <option value="{{ $category->id }}" {{ old('category_id') == $category->id ? 'selected' : '' }}>
-                                {{ $category->name }}</option>
+                                {{ $category->name }}
+                            </option>
                         @endforeach
                     </select>
                 </div>
@@ -57,11 +58,11 @@
                 <textarea name="notes" id="notes" rows="2">{{ old('notes') }}</textarea>
             </div>
 
-            <div class="flex gap-2"
+            <div class="flex gap-2 flex-col-mobile"
                 style="justify-content: flex-end; margin-top: 2rem; border-top: 1px solid var(--border); padding-top: 1.5rem;">
-                <a href="{{ route('products.index') }}" class="btn btn-outline"
+                <a href="{{ route('products.index') }}" class="btn btn-outline w-full-mobile"
                     style="padding: 0.75rem 2rem;">ยกเลิก</a>
-                <button type="submit" class="btn btn-primary"
+                <button type="submit" class="btn btn-primary w-full-mobile"
                     style="padding: 0.75rem 2.5rem;">บันทึกข้อมูลสินค้า</button>
             </div>
         </form>

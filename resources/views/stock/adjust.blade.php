@@ -3,11 +3,11 @@
         <h1>📊 ปรับปรุงสต๊อกสินค้า</h1>
     </x-slot>
 
-    <div class="flex" style="gap: 2rem; align-items: flex-start;">
+    <div class="flex flex-col-mobile" style="gap: 2rem; align-items: flex-start;">
         <!-- Product info card -->
-        <div class="card" style="flex: 1;">
+        <div class="card w-full-mobile" style="flex: 1;">
             <div class="card-header">
-                <h3>ข้อมูลสินค้าปัจจุบน</h3>
+                <h3>ข้อมูลสินค้าปัจจุบัน</h3>
             </div>
             <div style="font-size: 1.1rem; space-y: 1rem;">
                 <div class="mb-4">
@@ -17,9 +17,10 @@
                 <div class="mb-4">
                     <label style="color: var(--secondary);">คงเหลือปัจจุบัน</label>
                     <div style="font-weight: 800; font-size: 3rem; color: var(--primary);">{{ $product->quantity }}
-                        <small style="font-size: 1rem; color: var(--secondary);">ชิ้น</small></div>
+                        <small style="font-size: 1rem; color: var(--secondary);">ชิ้น</small>
+                    </div>
                 </div>
-                <div class="flex gap-2">
+                <div class="flex gap-2 flex-wrap">
                     <div class="badge" style="background: #f1f5f9;">SKU: {{ $product->sku ?? '-' }}</div>
                     <div class="badge" style="background: #f1f5f9;">หมวดหมู่: {{ $product->category->name }}</div>
                 </div>
@@ -27,7 +28,7 @@
         </div>
 
         <!-- Adjustment form card -->
-        <div class="card" style="flex: 1.5; border-top: 5px solid var(--primary);">
+        <div class="card w-full-mobile" style="flex: 1.5; border-top: 5px solid var(--primary);">
             <div class="card-header">
                 <h3>ทำรายการปรับสต๊อก</h3>
             </div>
@@ -37,16 +38,16 @@
 
                 <div class="form-group">
                     <label>ลักษณะการปรับ <span style="color: red;">*</span></label>
-                    <div class="flex gap-4">
+                    <div class="flex gap-4 flex-col-mobile">
                         <label
                             style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; border: 1px solid var(--border); padding: 1rem; border-radius: 0.5rem; flex: 1;">
                             <input type="radio" name="type" value="in" checked style="width: auto;">
-                            <strong>➕ รับเข้าสินค้า (สต๊อกเพิ่ม)</strong>
+                            <strong>➕ รับเข้าสินค้า</strong>
                         </label>
                         <label
                             style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; border: 1px solid var(--border); padding: 1rem; border-radius: 0.5rem; flex: 1;">
                             <input type="radio" name="type" value="out" style="width: auto;">
-                            <strong>➖ นำสินค้าออก (สต๊อกลด)</strong>
+                            <strong>➖ นำสินค้าออก</strong>
                         </label>
                     </div>
                 </div>
@@ -58,8 +59,8 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="reason">เหตุผลในการปรับ <span style="color: red;">*</span></label>
-                    <select name="reason" id="reason" required>
+                    <label for="reason">เหตุผลในการปรับ</label>
+                    <select name="reason" id="reason">
                         <option value="">-- เลือกเหตุผล --</option>
                         <option value="เติมสต๊อกสินค้า">📦 เติมสต๊อกสินค้า / รับสินค้าใหม่</option>
                         <option value="สินค้าชำรุด/พัง">❌ สินค้าชำรุด / เสียหาย</option>
@@ -69,10 +70,10 @@
                     </select>
                 </div>
 
-                <div class="flex gap-2" style="justify-content: flex-end; margin-top: 2rem;">
-                    <a href="{{ route('products.index') }}" class="btn btn-outline"
+                <div class="flex gap-2 flex-col-mobile" style="justify-content: flex-end; margin-top: 2rem;">
+                    <a href="{{ route('products.index') }}" class="btn btn-outline w-full-mobile"
                         style="padding: 0.75rem 2rem;">ยกเลิก</a>
-                    <button type="submit" class="btn btn-primary"
+                    <button type="submit" class="btn btn-primary w-full-mobile"
                         style="padding: 0.75rem 2.5rem; background: #0ea5e9;">ยืนยันการปรับสต๊อก</button>
                 </div>
             </form>

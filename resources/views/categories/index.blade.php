@@ -1,8 +1,8 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex justify-between items-center">
+        <div class="flex justify-between items-center flex-col-mobile items-start gap-2">
             <h1>📂 หมวดหมู่สินค้า</h1>
-            <a href="{{ route('categories.create') }}" class="btn btn-primary">
+            <a href="{{ route('categories.create') }}" class="btn btn-primary w-full-mobile text-center">
                 + เพิ่มหมวดหมู่
             </a>
         </div>
@@ -40,7 +40,9 @@
                                     style="background: #f1f5f9; color: var(--secondary);">{{ $category->products_count }}
                                     รายการ</span></td>
                             <td style="text-align: right;">
-                                <div class="flex gap-2" style="justify-content: flex-end;">
+                                <div class="flex gap-2 flex-wrap" style="justify-content: flex-end;">
+                                    <a href="{{ route('stock.bulk', $category) }}" class="btn btn-primary"
+                                        style="background: #0ea5e9; padding: 5px 12px;">📊 ปรับสต๊อกหมวดนี้</a>
                                     <a href="{{ route('categories.edit', $category) }}" class="btn btn-outline"
                                         style="padding: 5px 10px;">แก้ไข</a>
                                     <form action="{{ route('categories.destroy', $category) }}" method="POST"

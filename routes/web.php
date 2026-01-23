@@ -30,9 +30,16 @@ Route::middleware('auth')->group(function () {
     Route::post('/stock/store', [StockController::class, 'store'])->name('stock.store');
     Route::get('/stock/history', [StockController::class, 'history'])->name('stock.history');
 
+    // Bulk Stock Adjustment
+    Route::get('/stock/bulk/{category}', [StockController::class, 'bulkEdit'])->name('stock.bulk');
+    Route::post('/stock/bulk/update', [StockController::class, 'bulkUpdate'])->name('stock.bulk.update');
+
     // Reports PDF
     Route::get('/reports/inventory', [ProductController::class, 'exportInventoryPdf'])->name('reports.inventory');
     Route::get('/reports/low-stock', [ProductController::class, 'exportLowStockPdf'])->name('reports.low-stock');
+
+    // Mini-Game
+    Route::get('/game', [App\Http\Controllers\GameController::class, 'index'])->name('game');
 });
 
 require __DIR__ . '/auth.php';

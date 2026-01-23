@@ -19,10 +19,11 @@
                     rows="4">{{ old('description', $category->description) }}</textarea>
             </div>
 
-            <div class="flex gap-2" style="justify-content: flex-end; margin-top: 2rem;">
-                <a href="{{ route('categories.index') }}" class="btn btn-outline"
+            <div class="flex gap-2 flex-col-mobile" style="justify-content: flex-end; margin-top: 2rem;">
+                <a href="{{ route('categories.index') }}" class="btn btn-outline w-full-mobile"
                     style="padding: 0.75rem 2rem;">ยกเลิก</a>
-                <button type="submit" class="btn btn-primary" style="padding: 0.75rem 2.5rem;">อัปเดตข้อมูล</button>
+                <button type="submit" class="btn btn-primary w-full-mobile"
+                    style="padding: 0.75rem 2.5rem;">อัปเดตข้อมูล</button>
             </div>
         </form>
     </div>
